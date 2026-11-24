@@ -180,6 +180,19 @@
     // to get the cascade order right.
     --fs-color-primary: #{variables.$primary-color};
 
+    // ===== ON PRIMARY =====
+    // The ink for text and glyphs drawn ON a --fs-color-primary fill: a selected
+    // calendar day, a filled badge's label. Paired with the brand rather than
+    // derived from it, because a package cannot tell a pale brand from a dark one
+    // -- white on a light-grey brand vanishes, and so does white on a neutral
+    // brand that an app flips to near-white on a dark page. The app that picked
+    // the brand picks its ink, through $on-primary-color; the default is the
+    // white every package hardcoded before this name existed.
+    //
+    // Does not flip with the scheme, for the same reason --fs-color-primary does
+    // not: it follows the brand, not the page.
+    --fs-color-on-primary: #{variables.$on-primary-color};
+
     // ===== CONTROL FILL =====
     // The INSIDE of an empty checkbox, radio or multi-select tick.
     //
@@ -215,9 +228,9 @@
   // Listed as separate selectors rather than one :is() so the specificity is
   // the same in every engine.
   //
-  // --fs-color-primary and --fs-control-fill are absent on purpose: neither
-  // flips with the scheme, so restating them here would be noise that later
-  // drifts from the base.
+  // --fs-color-primary, --fs-color-on-primary and --fs-control-fill are absent
+  // on purpose: none flips with the scheme, so restating them here would be
+  // noise that later drifts from the base.
   :root.theme-light,
   :root[data-theme='light'] {
     @include -light-values;
@@ -235,9 +248,10 @@
   // `.theme-dark` mirrors the `.theme-light` the CloudCure apps set from their
   // ThemeService, `[data-theme="dark"]` is the broader web convention.
   //
-  // --fs-color-primary is absent on purpose. A brand colour is picked to work
-  // on its own ground and does not flip with the scheme; an app whose brand
-  // genuinely needs to shift maps the name to a pair of its own.
+  // --fs-color-primary and --fs-color-on-primary are absent on purpose. A brand
+  // colour is picked to work on its own ground and does not flip with the
+  // scheme; an app whose brand genuinely needs to shift maps both names to
+  // pairs of its own.
   //
   // --fs-control-fill is absent for a different reason: it is near-white in
   // BOTH schemes by design — see the note on it above.

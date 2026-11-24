@@ -37,6 +37,15 @@ $palette: mat.m2-define-palette(mat.$m2-blue-palette) !default;
 // it never passed.
 $primary-color: #1B474E !default;
 
+// THE INK THAT SITS ON THE BRAND, and the value behind --fs-color-on-primary:
+// the number in a selected calendar day, the label on anything filled with
+// $primary-color. White suits a dark or saturated brand; a pale one (light
+// grey, yellow, or a neutral that flips to near-white on a dark page) needs a
+// dark ink instead, and only the app knows which brand it has. Set it beside
+// $primary-color, as a literal or, for a brand chosen at runtime, a CSS
+// variable the app works out from the brand's luminance.
+$on-primary-color: #FFFFFF !default;
+
 $grey-color: #757575 !default;
 $grey-dark-color: #696E74 !default;
 $grey-light-color: #F2F2F2 !default;
