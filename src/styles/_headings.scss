@@ -1,11 +1,27 @@
 @use '../variables';
 
 @mixin headings {
+  // THE HEADINGS' FACE AND TRACKING, for an app whose headings are not in the
+  // body's type (a display face, set a touch tight). Set --fs-heading-font and
+  // --fs-heading-tracking, with --fs-heading-weight beside them; @firestitch
+  // packages that draw a heading of their own (fs-card) read the same names.
+  //
+  // WITH NO FALLBACK, AT NO SPECIFICITY, deliberately. An unset name leaves the
+  // declaration invalid at computed-value time, which for these inherited
+  // properties means inherit: exactly what a heading did before the names
+  // existed. :where() keeps the rule at zero specificity, so any rule an app
+  // already has for its headings' face or tracking still wins, whatever its
+  // order. The weight needs neither: these blocks already set it to normal.
+  :where(h1, h2, h3) {
+    font-family: var(--fs-heading-font);
+    letter-spacing: var(--fs-heading-tracking);
+  }
+
   h1 {
     font-style: normal;
-    font-weight: normal;
+    font-weight: var(--fs-heading-weight, normal);
     font-size: variables.$h1-font-size;
-    color: variables.$heading-color;
+    color: var(--fs-heading-color, #{variables.$heading-color});
     margin-bottom: variables.$h1-margin-bottom;
     margin-top: variables.$h1-margin-top;
   }
@@ -13,26 +29,26 @@
   h2 {
     font-style: normal;
     font-size: variables.$h2-font-size;
-    color: variables.$heading-color;
+    color: var(--fs-heading-color, #{variables.$heading-color});
     margin-bottom: variables.$h2-margin-bottom;
     margin-top: variables.$h2-margin-top;
-    font-weight: normal;
+    font-weight: var(--fs-heading-weight, normal);
   }
 
   h3 {
     font-style: normal;
     font-size: variables.$h3-font-size;
-    color: variables.$heading-color;
+    color: var(--fs-heading-color, #{variables.$heading-color});
     margin-bottom: variables.$h3-margin-bottom;
     margin-top: variables.$h3-margin-top;
-    font-weight: normal;
+    font-weight: var(--fs-heading-weight, normal);
   }
 
   h1, h2, h3 {
     .subheading {
       font-size: 70%;
       font-weight: normal;
-      color: #565656;
+      color: var(--fs-subheading-color, #565656);
       line-height: normal;
     }
   }
@@ -60,7 +76,7 @@
   h3 + .subheading {
     font-style: normal;
     font-weight: normal;
-    color: variables.$subheading-color;
+    color: var(--fs-subheading-color, #{variables.$subheading-color});
     display: flex;
     flex-direction: row;
     align-items: flex-start;

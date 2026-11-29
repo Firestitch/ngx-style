@@ -1,0 +1,59 @@
+<div class="demo-note">
+  Every name below is a CSS variable on <code>:root</code>, painted live. Switch to Dark to see
+  each one's dark value. <strong>New</strong> marks the names added in this batch; nothing in the
+  packages reads them yet, so an app that sets none looks exactly as before.
+</div>
+
+<div class="scheme">
+  <mat-button-toggle-group
+      [ngModel]="colorScheme()"
+      (ngModelChange)="setColorScheme($event)">
+    <mat-button-toggle value="light">Light</mat-button-toggle>
+    <mat-button-toggle value="dark">Dark</mat-button-toggle>
+    <mat-button-toggle value="system">System</mat-button-toggle>
+  </mat-button-toggle-group>
+  @if (colorScheme() === 'system') {
+    <span class="scheme-hint">Following the device: {{ resolvedColorScheme() }}</span>
+  }
+</div>
+
+@for (group of groups; track group.name) {
+  <h3>{{ group.name }}</h3>
+  <div class="demo-grid">
+    @for (token of group.tokens; track token.name) {
+      <div class="swatch">
+        <div
+          class="swatch-chip"
+          [style.background]="'var(' + token.name + ')'">
+        </div>
+        <div class="swatch-body">
+          <div class="swatch-name">
+            {{ token.name }}
+            @if (token.isNew) {
+              <span class="swatch-new">New</span>
+            }
+          </div>
+          <div class="swatch-note">{{ token.note }}</div>
+        </div>
+      </div>
+    }
+  </div>
+}
+
+<h3>On the page</h3>
+<div class="sample">
+  <h1>Heading one</h1>
+  <h2>Heading two</h2>
+  <h3>Heading three</h3>
+  <div class="fs-row.gap-sm.wrap">
+    <button mat-flat-button color="primary">Flat</button>
+    <button mat-stroked-button>Stroked</button>
+    <button mat-raised-button>Raised</button>
+    <button mat-button>Text</button>
+  </div>
+  <div class="demo-note">
+    This playground includes Material's colours for a dark theme under <code>.theme-dark</code>,
+    as an app does. Under Material 18 that restates every button's 4px shape; the buttons above
+    stay pills because style declares its shapes where a dark theme can't undo them.
+  </div>
+</div>

@@ -1,0 +1,61 @@
+<div class="demo-note">
+  <code>&#64;include fs-style.radius(10px)</code>, called after <code>core()</code>, sets one base
+  and derives the roles from it: control = base, card = base + 4px, dialog = base + 6px, pill
+  for buttons. Material's shape tokens read the roles. Nothing changes until an app calls it,
+  and any layer can be set on its own afterwards (<code>--fs-radius</code>, a role, or a
+  component's token).
+</div>
+
+<div class="fs-row.gap-md switch">
+  <mat-slide-toggle
+      [ngModel]="isOn()"
+      (ngModelChange)="toggle($event)">
+    radius(10px)
+  </mat-slide-toggle>
+</div>
+
+<table class="demo-table roles">
+  <tbody>
+    @for (role of roles(); track role.name) {
+      <tr>
+        <td><code>{{ role.name }}</code></td>
+        <td>{{ role.value }}</td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<div class="stage">
+  <div class="fs-row.gap-md.wrap">
+    <mat-form-field appearance="outline">
+      <mat-label>A field (control)</mat-label>
+      <input matInput>
+    </mat-form-field>
+    <mat-button-toggle-group value="one">
+      <mat-button-toggle value="one">One</mat-button-toggle>
+      <mat-button-toggle value="two">Two</mat-button-toggle>
+    </mat-button-toggle-group>
+  </div>
+
+  <div class="fs-row.gap-sm.wrap buttons">
+    <button mat-flat-button color="primary">Pill</button>
+    <button mat-stroked-button (click)="openDialog(dialog)">Open a dialog</button>
+  </div>
+
+  <mat-card class="card">
+    <mat-card-content>A mat-card (card)</mat-card-content>
+  </mat-card>
+
+  <mat-expansion-panel>
+    <mat-expansion-panel-header>An expansion panel (card)</mat-expansion-panel-header>
+    Its corners follow the card role.
+  </mat-expansion-panel>
+</div>
+
+<ng-template #dialog>
+  <h2 mat-dialog-title>A dialog</h2>
+  <mat-dialog-content>Its corners follow the dialog role.</mat-dialog-content>
+  <mat-dialog-actions>
+    <button mat-button mat-dialog-close>Close</button>
+  </mat-dialog-actions>
+</ng-template>

@@ -1,4 +1,5 @@
 @use '../variables' as variables;
+@use 'dark-proof';
 
 @mixin material() {
 
@@ -13,11 +14,8 @@
     --mat-app-on-background: #{variables.$body-color};
     --mat-sidenav-content-text-color: --mat-app-on-background;
     --mdc-dialog-supporting-text-color: --mat-app-on-background;
-    --mat-dialog-actions-padding: 16px 24px;
-    --mat-dialog-with-actions-content-padding: 24px 24px 0;
     --mat-dialog-supporting-text-color: #{variables.$body-color};
 
-    --mdc-elevated-card-container-shape: 12px;
     // FIELD OUTLINE, PLACEHOLDER AND HOVER, IN BOTH APPEARANCES.
     //
     // The resting outline is deliberately a NEUTRAL grey at 38% -- it reads on a
@@ -36,6 +34,47 @@
     --mdc-filled-text-field-input-text-placeholder-color: var(--fs-color-text-muted, rgba(0, 0, 0, 0.54));
     --mdc-outlined-text-field-hover-label-text-color: var(--fs-color-text-muted, rgba(0, 0, 0, 0.54));
     --mdc-filled-text-field-hover-label-text-color: var(--fs-color-text-muted, rgba(0, 0, 0, 0.54));
+
+    // Material re-declares the radio's on a list item's leading and trailing
+    // slots (a radio list option), which beats the :root value above.
+    .mdc-list-item__start,
+    .mdc-list-item__end {
+      --mat-radio-touch-target-display: none;
+    }
+
+    .mat-mdc-slide-toggle {
+      --mat-switch-with-icon-handle-size: 20px;
+      --mdc-switch-handle-shape: 9999px;
+      --mdc-switch-track-shape: 9999px;
+      --mdc-switch-track-height: 25px;
+      --mdc-switch-track-width: 40px;
+      --mdc-switch-handle-width: 40px;
+      --mat-switch-selected-with-icon-handle-horizontal-margin: 0 17px;
+      --mat-switch-unselected-with-icon-handle-horizontal-margin: 0 3px;
+      --mat-switch-unselected-pressed-handle-horizontal-margin: 0 3px;
+      --mat-switch-selected-pressed-handle-horizontal-margin: 0 3px;
+      --mdc-switch-selected-track-color: var(--brand-primary-color, #E0E2EC);
+      --mdc-switch-unselected-track-color: #E0E2EC;
+      --mdc-switch-selected-focus-track-color: #cdced6;
+      --mdc-switch-unselected-focus-track-color: #cdced6;
+      --mdc-switch-selected-pressed-track-color: #cdced6;
+      --mat-switch-pressed-handle-size: 20px;
+      --mdc-switch-selected-icon-color: var(--brand-primary-color, #202020);
+      --mdc-switch-selected-hover-track-color: var(--brand-primary-color, #E0E2EC);
+      --mdc-switch-selected-focus-track-color: var(--brand-primary-color, #E0E2EC);
+      --mdc-switch-unselected-hover-track-color: #E0E2EC;
+      --mat-optgroup-label-text-color: #AEAEAE;
+    }
+  }
+
+  // THE SHAPES, SIZES AND SPACING, where an app's dark theme cannot undo them
+  // (see _dark-proof.scss): the dialog's paddings, the card's corner, every
+  // button's pill, height and padding, and no touch targets.
+  @include dark-proof.root {
+    --mat-dialog-actions-padding: 16px 24px;
+    --mat-dialog-with-actions-content-padding: 24px 24px 0;
+
+    --mdc-elevated-card-container-shape: 12px;
 
     /*
      * Buttons < Angular 20
@@ -96,37 +135,65 @@
     --mat-radio-touch-target-display: none;
     --mat-slide-toggle-touch-target-display: none;
     --mat-paginator-touch-target-display: none;
+  }
 
-    // Material re-declares the radio's on a list item's leading and trailing
-    // slots (a radio list option), which beats the :root value above.
-    .mdc-list-item__start,
-    .mdc-list-item__end {
-      --mat-radio-touch-target-display: none;
-    }
+  // MATERIAL'S DARK SURFACES ARE THE CONTRACT'S, ON A DARK PAGE.
+  //
+  // An app draws dark by including Material's colours for a dark theme under
+  // the marker, and Material's M2 dark theme paints every surface its own
+  // greys: #424242 for a card, a dialog, a menu, a select or autocomplete panel,
+  // a date picker, #303030 for the page. Beside a field (--fs-surface-background)
+  // or a package's card, those read as patches of a different material: a grey
+  // dropdown over a black field on a light page.
+  //
+  // So under the dark marker every Material surface takes the one surface
+  // colour, the page its ground and the dividers the hairline, as the contract
+  // says a surface does (_tokens.scss). At 0-2-0, above the app's dark theme on
+  // the bare marker (0-1-0) whatever the order. Light is left to Material: its
+  // light surfaces are already the contract's white.
+  //
+  // Both token generations, as above: --mdc-* for Material 18, --mat-* for 20.
+  :root.theme-dark,
+  :root[data-theme='dark'] {
+    --mat-app-background-color: var(--fs-ground);
+    --mat-app-text-color: var(--fs-color-text);
+    --mat-sidenav-content-background-color: var(--fs-ground);
+    --mat-sidenav-container-background-color: var(--fs-surface-background);
 
-    .mat-mdc-slide-toggle {
-      --mat-switch-with-icon-handle-size: 20px;
-      --mdc-switch-handle-shape: 9999px;
-      --mdc-switch-track-shape: 9999px;
-      --mdc-switch-track-height: 25px;
-      --mdc-switch-track-width: 40px;
-      --mdc-switch-handle-width: 40px;
-      --mat-switch-selected-with-icon-handle-horizontal-margin: 0 17px;
-      --mat-switch-unselected-with-icon-handle-horizontal-margin: 0 3px;
-      --mat-switch-unselected-pressed-handle-horizontal-margin: 0 3px;
-      --mat-switch-selected-pressed-handle-horizontal-margin: 0 3px;
-      --mdc-switch-selected-track-color: var(--brand-primary-color, #E0E2EC);
-      --mdc-switch-unselected-track-color: #E0E2EC;
-      --mdc-switch-selected-focus-track-color: #cdced6;
-      --mdc-switch-unselected-focus-track-color: #cdced6;
-      --mdc-switch-selected-pressed-track-color: #cdced6;
-      --mat-switch-pressed-handle-size: 20px;
-      --mdc-switch-selected-icon-color: var(--brand-primary-color, #202020);
-      --mdc-switch-selected-hover-track-color: var(--brand-primary-color, #E0E2EC);
-      --mdc-switch-selected-focus-track-color: var(--brand-primary-color, #E0E2EC);
-      --mdc-switch-unselected-hover-track-color: #E0E2EC;
-      --mat-optgroup-label-text-color: #AEAEAE;
-    }
+    --mdc-elevated-card-container-color: var(--fs-surface-background);
+    --mdc-outlined-card-container-color: var(--fs-surface-background);
+    --mat-card-elevated-container-color: var(--fs-surface-background);
+    --mat-card-outlined-container-color: var(--fs-surface-background);
+    --mat-card-filled-container-color: var(--fs-surface-background);
+    --mat-card-outlined-outline-color: var(--fs-hairline);
+    --mat-card-subtitle-text-color: var(--fs-color-text-muted);
+
+    --mdc-dialog-container-color: var(--fs-surface-background);
+    --mat-dialog-container-color: var(--fs-surface-background);
+    --mat-dialog-subhead-color: var(--fs-color-text);
+    --mat-dialog-supporting-text-color: var(--fs-color-text);
+    --mat-bottom-sheet-container-background-color: var(--fs-surface-background);
+
+    --mat-menu-container-color: var(--fs-surface-background);
+    --mat-menu-divider-color: var(--fs-hairline);
+    --mat-select-panel-background-color: var(--fs-surface-background);
+    --mat-autocomplete-background-color: var(--fs-surface-background);
+    --mat-datepicker-calendar-container-background-color: var(--fs-surface-background);
+    --mat-timepicker-container-background-color: var(--fs-surface-background);
+
+    --mat-expansion-container-background-color: var(--fs-surface-background);
+    --mat-table-background-color: var(--fs-surface-background);
+    --mat-table-row-item-outline-color: var(--fs-hairline);
+    --mat-paginator-container-background-color: var(--fs-surface-background);
+    --mat-stepper-container-color: var(--fs-surface-background);
+    --mat-tree-container-background-color: var(--fs-surface-background);
+    --mat-toolbar-container-background-color: var(--fs-surface-background);
+    --mat-button-toggle-background-color: var(--fs-surface-background);
+    --mat-button-toggle-disabled-state-background-color: var(--fs-surface-background);
+    --mat-button-toggle-legacy-disabled-state-background-color: var(--fs-surface-background);
+    --mat-slide-toggle-handle-surface-color: var(--fs-surface-background);
+
+    --mat-divider-color: var(--fs-hairline);
   }
 
   // AN ICON ON A BUTTON THAT PAINTS ITS OWN BACKGROUND TAKES THE BUTTON'S INK.

@@ -1,0 +1,80 @@
+@use 'dark-proof';
+
+// =============================================================================
+// CORNERS, IN LAYERS
+// =============================================================================
+// Opt-in: nothing here is emitted until an app calls it, so an app that never
+// does keeps Material's corners (4px fields, menus and dialogs) and this
+// package's own (pill buttons, a 12px mat-card).
+//
+//   @include fs-style.core();
+//   @include fs-style.radius(10px);
+//
+// Call it AFTER core(), which states the button and card shapes this replaces.
+//
+// THREE LAYERS, any of which an app can set:
+//
+//   1. --fs-radius            one number, the corner of a control
+//   2. the roles, derived from it, each a little rounder than what sits in it
+//      (a corner around a corner reads as one when the outer is larger):
+//        --fs-radius-control  fields, selects, menus, autocomplete, the
+//                             date picker, button toggles     = base
+//        --fs-radius-card     cards, expansion panels         = base + 4px
+//        --fs-radius-dialog   dialogs, bottom sheets          = base + 6px
+//        --fs-radius-pill     buttons                         = 999px
+//   3. a component's own name reading its role: Material's shape tokens here,
+//      and a package's own (--fs-card-radius reads --fs-radius-card).
+//
+// So radius(10px) gives 10 / 14 / 16 and pill. Setting --fs-radius at runtime
+// moves every role with it; setting one role (`--fs-radius-dialog: 20px`)
+// moves only what reads that role. The roles are derived on :root, so set
+// --fs-radius there too: a role is worked out where it is declared, and a
+// --fs-radius set lower down reaches only what reads --fs-radius itself.
+@mixin radius($base) {
+  @include dark-proof.root {
+    --fs-radius: #{$base};
+    --fs-radius-control: var(--fs-radius);
+    --fs-radius-card: calc(var(--fs-radius) + 4px);
+    --fs-radius-dialog: calc(var(--fs-radius) + 6px);
+    --fs-radius-pill: 999px;
+
+    // Both Material's < 20 (--mdc-*) and 20 (--mat-*) names, as core() does:
+    // an app on either version gets the corners.
+
+    // Controls
+    --mdc-outlined-text-field-container-shape: var(--fs-radius-control);
+    --mdc-filled-text-field-container-shape: var(--fs-radius-control);
+    --mat-form-field-outlined-container-shape: var(--fs-radius-control);
+    --mat-form-field-filled-container-shape: var(--fs-radius-control);
+    --mat-menu-container-shape: var(--fs-radius-control);
+    --mat-autocomplete-container-shape: var(--fs-radius-control);
+    --mat-datepicker-calendar-container-shape: var(--fs-radius-control);
+    --mat-timepicker-container-shape: var(--fs-radius-control);
+    --mat-standard-button-toggle-shape: var(--fs-radius-control);
+    --mat-button-toggle-shape: var(--fs-radius-control);
+
+    // Cards
+    --mdc-elevated-card-container-shape: var(--fs-radius-card);
+    --mdc-outlined-card-container-shape: var(--fs-radius-card);
+    --mat-card-elevated-container-shape: var(--fs-radius-card);
+    --mat-card-outlined-container-shape: var(--fs-radius-card);
+    --mat-card-filled-container-shape: var(--fs-radius-card);
+    --mat-expansion-container-shape: var(--fs-radius-card);
+
+    // Dialogs
+    --mdc-dialog-container-shape: var(--fs-radius-dialog);
+    --mat-dialog-container-shape: var(--fs-radius-dialog);
+    --mat-bottom-sheet-container-shape: var(--fs-radius-dialog);
+
+    // Buttons
+    --mdc-text-button-container-shape: var(--fs-radius-pill);
+    --mdc-protected-button-container-shape: var(--fs-radius-pill);
+    --mdc-outlined-button-container-shape: var(--fs-radius-pill);
+    --mdc-filled-button-container-shape: var(--fs-radius-pill);
+    --mat-button-text-container-shape: var(--fs-radius-pill);
+    --mat-button-protected-container-shape: var(--fs-radius-pill);
+    --mat-button-outlined-container-shape: var(--fs-radius-pill);
+    --mat-button-filled-container-shape: var(--fs-radius-pill);
+    --mat-button-tonal-container-shape: var(--fs-radius-pill);
+  }
+}

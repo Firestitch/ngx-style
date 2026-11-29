@@ -119,6 +119,17 @@
   // justifies it. Do not reintroduce `raised` as a default.
   --fs-surface-background: #FFFFFF;
 
+  // ===== GROUND AND SUNKEN =====
+  // Not surfaces in the sense above, so not the `raised` that note rules out:
+  // the GROUND is what surfaces stand on (the page under a grid of cards, a
+  // step cooler so a white card lifts off it), and SUNKEN is a band inside a
+  // surface set a step back from it (a list's line of column titles). Each
+  // came with its case, from Omnipulse's record pages and lists. Nothing reads
+  // either until an app or a package opts into that look, so a page that has
+  // set nothing stays white.
+  --fs-ground: #F2F3F6;
+  --fs-surface-sunken: #F8FAFC;
+
   // ===== LINES =====
   // The hairline does most of the structural work: chip outlines, dividers,
   // field borders. Deliberately low-contrast in both modes — it should read
@@ -129,6 +140,29 @@
   // --fs-color-text-muted instead — see _form-controls.scss.
   --fs-hairline: #f0f0f0;
   --fs-hairline-strong: rgba(0, 0, 0, 0.38);
+
+  // The edge of a control standing on the ground (a search box, a filter
+  // chip): firmer than the hairline, so a control on grey still shows its
+  // shape, and one edge for all of them.
+  --fs-control-line: #D5DAE2;
+
+  // ===== TINTS =====
+  // Each brand colour as a wash: the fill under something selected or set, or
+  // behind an icon drawn in that colour. Mixed with transparent rather than
+  // white, so it takes its tone from what is behind it and reads on a dark
+  // page too; the dark block only makes it a little stronger.
+  --fs-color-primary-tint: color-mix(in srgb, var(--fs-color-primary) 10%, transparent);
+  --fs-color-secondary-tint: color-mix(in srgb, var(--fs-color-secondary) 10%, transparent);
+
+  // ===== NEUTRAL STATUS =====
+  // The status that is no status (paused, draft, not set): an ink, so it
+  // flips with the page. The other status colours do not; see the :root block.
+  --fs-color-neutral: #{variables.$grey-color};
+
+  // ===== HEADINGS =====
+  // h1-h3 in light mode are the long-standing $heading-color grey, kept
+  // exactly; in dark they take the text colour, where that grey vanished.
+  --fs-heading-color: #{variables.$heading-color};
 
   // ===== FEEDBACK =====
   // The wash under a hovered or pressed surface. A package must never express
@@ -159,12 +193,10 @@
     // unmapped is fine: the default below is a neutral slate that reads on both
     // grounds, so a package renders sensibly in an app that has set nothing.
     //
-    // NOT PER-SCHEME BY DEFAULT. A brand colour is picked to work on its own
-    // ground, so this is a single value rather than a per-scheme pair -- an app
-    // whose brand does need to shift between schemes maps it to a pair of its own
-    // when it sets the name above. It is declared HERE rather than in the light
-    // values above precisely because it does not flip: the dark block must not
-    // restate it, and the .theme-light block must not either.
+    // ITS DARK-PAGE SHADE is in the dark block below: the brand lifted toward
+    // white, or $primary-color-dark when the app sets one. It is declared HERE
+    // rather than in the light values above because it comes from the brand,
+    // not the page: the .theme-light block must not restate it.
     //
     // THE VALUE COMES FROM $primary-color, the knob in _variables.scss, so an
     // app configures its brand where it configures everything else about this
@@ -189,9 +221,30 @@
     // the brand picks its ink, through $on-primary-color; the default is the
     // white every package hardcoded before this name existed.
     //
-    // Does not flip with the scheme, for the same reason --fs-color-primary does
-    // not: it follows the brand, not the page.
+    // On a dark page it is near-black, on the lifted brand (see the dark block),
+    // or $on-primary-color-dark when the app sets one.
     --fs-color-on-primary: #{variables.$on-primary-color};
+
+    // ===== SECONDARY =====
+    // The second brand colour (see $secondary-color): what is set, selected or
+    // points somewhere, so the primary stays the main action. It follows the
+    // brand like the primary, and is lifted on a dark page the same way. Unset, it IS the
+    // primary, read through the name rather than copied, so an app that maps
+    // --fs-color-primary at runtime carries its secondary with it.
+    --fs-color-secondary: #{if(variables.$secondary-color, variables.$secondary-color, var(--fs-color-primary))};
+    --fs-color-on-secondary: #{if(variables.$on-secondary-color, variables.$on-secondary-color, var(--fs-color-on-primary))};
+
+    // ===== STATUS =====
+    // For dots, tiles and warning strips. The palette's own Sass colours, so an
+    // app that configured $success-color and the rest gets the same hues here.
+    // They do not flip: each is a mid tone picked to read on a white page and a
+    // dark one. An app whose status colours must shift maps each to a pair of
+    // its own. --fs-color-neutral is the
+    // exception, being an ink; it sits with the light values.
+    --fs-color-success: #{variables.$success-color};
+    --fs-color-warning: #{variables.$warn-color};
+    --fs-color-danger: #{variables.$danger-color};
+    --fs-color-info: #{variables.$info-color};
 
     // ===== CONTROL FILL =====
     // The INSIDE of an empty checkbox, radio or multi-select tick.
@@ -203,13 +256,12 @@
     // is whatever is behind it: on a dark select panel it reads as a black
     // hole with a grey edge. That is Material's intent and it is wrong here.
     //
-    // NEAR-WHITE IN BOTH SCHEMES, deliberately, and this is the other token that
-    // does not flip — so it too sits outside the light values above. An empty
-    // checkbox should read as paper you are about to mark; that is the
-    // affordance, and it is the same affordance on a dark page as on a light
-    // one. In light mode it sits on a white surface and disappears behind its
-    // own outline, which is exactly how a checkbox looks on a light page, so the
-    // single value is correct in both.
+    // WHITE ON A LIGHT PAGE, THE SURFACE ON A DARK ONE. It was white in both
+    // ("paper you are about to mark") until Ray, 28 Nov 2026: a white box on a
+    // dark page reads as a stray light, not as a control. On a dark page an empty
+    // box is the surface it sits on inside its muted outline, which is how every
+    // dark interface draws one, and never a black hole: the outline is the
+    // --fs-color-text-muted ink, a step lighter than any dark surface.
     //
     // Consumed by _form-controls.scss, which is the only place that paints it.
     --fs-control-fill: #FFFFFF;
@@ -228,9 +280,10 @@
   // Listed as separate selectors rather than one :is() so the specificity is
   // the same in every engine.
   //
-  // --fs-color-primary, --fs-color-on-primary and --fs-control-fill are absent
-  // on purpose: none flips with the scheme, so restating them here would be
-  // noise that later drifts from the base.
+  // The brand (primary, secondary and their inks), the status colours and
+  // --fs-control-fill are absent on purpose: their light values come from the
+  // :root block above, which this block leaves in place, so restating them here
+  // would be noise that later drifts from the base.
   :root.theme-light,
   :root[data-theme='light'] {
     @include -light-values;
@@ -248,25 +301,55 @@
   // `.theme-dark` mirrors the `.theme-light` the CloudCure apps set from their
   // ThemeService, `[data-theme="dark"]` is the broader web convention.
   //
-  // --fs-color-primary and --fs-color-on-primary are absent on purpose. A brand
-  // colour is picked to work on its own ground and does not flip with the
-  // scheme; an app whose brand genuinely needs to shift maps both names to
-  // pairs of its own.
+  // THE BRAND IS LIFTED, NOT KEPT. A brand picked for a white page is usually
+  // too dark for this one: a navy brand's checked box, focused label and
+  // primary button vanished into the dark surface. So the brand is mixed
+  // toward white (30% brand, about the tone a dark Material theme gives its
+  // primary) and takes a near-black ink, from the knob rather than the name,
+  // which cannot be mixed from itself. At 45% a near-neutral brand came out a
+  // mid grey, and its primary button read as disabled (Ray, 28 Nov 2026). $primary-color-dark and
+  // $on-primary-color-dark replace either when the lift is wrong for a brand.
   //
-  // --fs-control-fill is absent for a different reason: it is near-white in
-  // BOTH schemes by design — see the note on it above.
+  // The status colours are absent on purpose: each is a mid tone that reads on
+  // both pages.
   :root.theme-dark,
   :root[data-theme='dark'] {
+    --fs-color-primary: #{if(variables.$primary-color-dark, variables.$primary-color-dark, color-mix(in srgb, variables.$primary-color 30%, #FFFFFF))};
+    --fs-color-on-primary: #{if(variables.$on-primary-color-dark, variables.$on-primary-color-dark, #18191C)};
+
+    @if variables.$secondary-color {
+      --fs-color-secondary: color-mix(in srgb, #{variables.$secondary-color} 30%, #FFFFFF);
+      --fs-color-on-secondary: #{if(variables.$on-primary-color-dark, variables.$on-primary-color-dark, #18191C)};
+    }
+
     --fs-color-text: #E8EDEC;
     --fs-color-text-muted: #97A5A6;
     --fs-color-text-faint: #6A7779;
 
     --fs-surface-background: #232428;
+    --fs-ground: #18191C;
+    --fs-surface-sunken: #1E1F23;
 
     --fs-hairline: rgba(255, 255, 255, 0.22);
     --fs-hairline-strong: rgba(255, 255, 255, 0.38);
+    --fs-control-line: rgba(255, 255, 255, 0.28);
+
+    --fs-color-primary-tint: color-mix(in srgb, var(--fs-color-primary) 16%, transparent);
+    --fs-color-secondary-tint: color-mix(in srgb, var(--fs-color-secondary) 16%, transparent);
+
+    --fs-color-neutral: #97A5A6;
+
+    --fs-heading-color: var(--fs-color-text);
+
+    // The page's own inks (_typography.scss, _headings.scss). Unset on a light
+    // page, where each keeps its Sass value; here they take the contract's.
+    --fs-body-color: var(--fs-color-text);
+    --fs-small-color: var(--fs-color-text-muted);
+    --fs-subheading-color: var(--fs-color-text-muted);
 
     --fs-color-hover: rgba(255, 255, 255, 0.08);
     --fs-color-selected: rgba(255, 255, 255, 0.12);
+
+    --fs-control-fill: transparent;
   }
 }

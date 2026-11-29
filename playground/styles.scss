@@ -5,6 +5,7 @@
   $small-font-size: .6875rem,
 );
 
+@use '@angular/material' as mat;
 @use '../src/styles' as fs-style;
 @use "@firestitch/component-tools/assets/playground.scss";
 @use "@firestitch/message/styles";
@@ -13,3 +14,55 @@
 
 @include fs-style.core();
 @include fs-drawer.fs-drawer(playground.$primary-palette);
+
+// AN APP'S DARK MODE, as an app would draw it: Material's colours for a dark
+// theme under the marker on <html>. Under Material 18 this also restates the
+// buttons' 4px shapes and the dialog's paddings, which is what the style
+// package's dark-proof block has to survive; nothing here puts them back.
+$playground-dark-theme: mat.m2-define-dark-theme((
+  color: (
+    primary: mat.m2-define-palette(mat.$m2-blue-palette),
+    accent: mat.m2-define-palette(mat.$m2-blue-palette),
+  ),
+));
+
+.theme-dark {
+  @include mat.all-component-colors($playground-dark-theme);
+
+  // The examples page's own chrome, which component-tools paints light
+  body {
+    background: var(--fs-ground);
+    color: var(--fs-color-text);
+  }
+
+  .examples-h1,
+  .examples-h2 {
+    color: var(--fs-color-text);
+  }
+
+  .examples-h3,
+  .examples-list a {
+    color: var(--fs-color-text-muted);
+  }
+
+  fs-example {
+    .example-container {
+      background: var(--fs-surface-background);
+      color: var(--fs-color-text);
+    }
+
+    mat-toolbar {
+      background: #292a2f;
+      color: var(--fs-color-text-muted);
+    }
+
+    .example-code {
+      border-bottom-color: var(--fs-hairline);
+    }
+  }
+
+  .hljs {
+    background: var(--fs-color-hover) !important;
+    color: var(--fs-color-text) !important;
+  }
+}

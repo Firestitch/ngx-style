@@ -123,13 +123,13 @@
     // own default (0.54) rather than under it.
     @include -checkbox-ink();
 
-    // Checked: the brand fills the box and the checkmark sits on it. The
-    // checkmark reads the SURFACE colour rather than white, so it stays legible
-    // if an app maps --fs-color-primary to a pale brand.
+    // Checked: the brand fills the box and the checkmark sits on it in the
+    // brand's own ink (--fs-color-on-primary), which pairs with the brand on
+    // both pages: white on a dark brand, near-black on the lifted one in dark.
     --mat-checkbox-selected-icon-color: var(--fs-color-primary, #{variables.$primary-color});
     --mat-checkbox-selected-hover-icon-color: var(--fs-color-primary, #{variables.$primary-color});
     --mat-checkbox-selected-focus-icon-color: var(--fs-color-primary, #{variables.$primary-color});
-    --mat-checkbox-selected-checkmark-color: var(--fs-surface-background, #FFFFFF);
+    --mat-checkbox-selected-checkmark-color: var(--fs-color-on-primary, #{variables.$on-primary-color});
 
     --mat-checkbox-label-text-color: var(--fs-color-text, rgba(0, 0, 0, 0.87));
     --mat-checkbox-disabled-label-color: var(--fs-color-text-faint, rgba(0, 0, 0, 0.38));
@@ -182,10 +182,10 @@
     --mat-slide-toggle-selected-hover-track-color: var(--fs-color-primary, #{variables.$primary-color});
     --mat-slide-toggle-selected-focus-track-color: var(--fs-color-primary, #{variables.$primary-color});
     --mat-slide-toggle-selected-pressed-track-color: var(--fs-color-primary, #{variables.$primary-color});
-    --mat-slide-toggle-selected-handle-color: var(--fs-surface-background, #FFFFFF);
-    --mat-slide-toggle-selected-hover-handle-color: var(--fs-surface-background, #FFFFFF);
-    --mat-slide-toggle-selected-focus-handle-color: var(--fs-surface-background, #FFFFFF);
-    --mat-slide-toggle-selected-pressed-handle-color: var(--fs-surface-background, #FFFFFF);
+    --mat-slide-toggle-selected-handle-color: var(--fs-color-on-primary, #{variables.$on-primary-color});
+    --mat-slide-toggle-selected-hover-handle-color: var(--fs-color-on-primary, #{variables.$on-primary-color});
+    --mat-slide-toggle-selected-focus-handle-color: var(--fs-color-on-primary, #{variables.$on-primary-color});
+    --mat-slide-toggle-selected-pressed-handle-color: var(--fs-color-on-primary, #{variables.$on-primary-color});
     --mat-slide-toggle-selected-icon-color: var(--fs-color-primary, #{variables.$primary-color});
 
     --mat-slide-toggle-label-text-color: var(--fs-color-text, rgba(0, 0, 0, 0.87));
@@ -231,8 +231,8 @@
     --mat-chip-focus-outline-color: var(--fs-color-primary, #{variables.$primary-color});
 
     --mat-chip-elevated-selected-container-color: var(--fs-color-primary, #{variables.$primary-color});
-    --mat-chip-selected-label-text-color: var(--fs-surface-background, #FFFFFF);
-    --mat-chip-selected-trailing-icon-color: var(--fs-surface-background, #FFFFFF);
+    --mat-chip-selected-label-text-color: var(--fs-color-on-primary, #{variables.$on-primary-color});
+    --mat-chip-selected-trailing-icon-color: var(--fs-color-on-primary, #{variables.$on-primary-color});
 
     --mat-chip-disabled-label-text-color: var(--fs-color-text-faint, rgba(0, 0, 0, 0.38));
     --mat-chip-disabled-outline-color: var(--fs-hairline, #f0f0f0);
@@ -260,7 +260,7 @@
     // reads, and the two never disagree about what "selected" looks like.
     @include -pseudo-checkbox-ink();
     --mat-pseudo-checkbox-full-selected-icon-color: var(--fs-color-primary, #{variables.$primary-color});
-    --mat-pseudo-checkbox-full-selected-checkmark-color: var(--fs-surface-background, #FFFFFF);
+    --mat-pseudo-checkbox-full-selected-checkmark-color: var(--fs-color-on-primary, #{variables.$on-primary-color});
 
     --mat-pseudo-checkbox-full-disabled-unselected-icon-color: var(--fs-hairline, #f0f0f0);
     --mat-pseudo-checkbox-full-disabled-selected-icon-color: var(--fs-hairline-strong, rgba(0, 0, 0, 0.38));

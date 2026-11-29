@@ -1,0 +1,6 @@
+// The radius example's "on" state: the mixin exactly as an app calls it, built
+// as a stylesheet of its own that the example adds to and removes from the page
+// (angular.json, bundleName radius-demo, inject: false)
+@use '../src/styles' as fs-style;
+
+@include fs-style.radius(10px);

@@ -46,6 +46,31 @@ $primary-color: #1B474E !default;
 // variable the app works out from the brand's luminance.
 $on-primary-color: #FFFFFF !default;
 
+// THE SECOND BRAND COLOUR, and the value behind --fs-color-secondary: what is
+// set, selected or points somewhere -- a set filter, a selected chip, a card's
+// icon, a bar, a link -- where the primary is kept for the main action and the
+// checked controls. Same rules as $primary-color, a CSS variable included.
+//
+// LEAVE IT UNSET and it is the primary: an app with one brand colour looks
+// exactly as it did before the name existed. $on-secondary-color likewise
+// follows $on-primary-color until it is set.
+$secondary-color: null !default;
+$on-secondary-color: null !default;
+
+// THE BRAND ON A DARK PAGE, behind --fs-color-primary and --fs-color-on-primary
+// while <html> is marked dark. A brand picked for a white page is usually too
+// dark for a dark one: a navy brand's checked box, focused field label and
+// primary button all vanish into a dark surface. So by default the dark page
+// takes the brand lifted toward white (30% brand), with a near-black ink on
+// it, and an app with a brand of any colour reads in dark with nothing set.
+//
+// SET THEM when the lifted shade is wrong for the brand (one already pale, or
+// a brand with a dark-page colour of its own). A CSS variable is a valid value,
+// as for $primary-color. A set $secondary-color is lifted the same way; unset,
+// the secondary is the dark primary.
+$primary-color-dark: null !default;
+$on-primary-color-dark: null !default;
+
 $grey-color: #757575 !default;
 $grey-dark-color: #696E74 !default;
 $grey-light-color: #F2F2F2 !default;

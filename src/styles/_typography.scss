@@ -1,13 +1,18 @@
 @use '../variables';
 
 @mixin typography() {
+  // THE PAGE'S INKS FLIP WITH IT. Each reads a name the dark block of
+  // _tokens.scss sets and the light page leaves unset, so a light page keeps the
+  // Sass value it always had (an app's own $body-color included), and a dark
+  // one takes the contract's inks. A fixed body colour was the black ink under
+  // every list cell, chip label and value that inherits it on a dark page.
   .small, small {
-    color: variables.$small-color;
+    color: var(--fs-small-color, #{variables.$small-color});
     font-size: variables.$small-font-size;
   }
 
   body {
-    color: variables.$body-color;
+    color: var(--fs-body-color, #{variables.$body-color});
   }
 
   .error {

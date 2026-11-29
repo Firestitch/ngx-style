@@ -1,0 +1,29 @@
+// WHERE A VALUE AN APP'S DARK MATERIAL THEME MUST NOT UNDO IS DECLARED.
+//
+// An app draws dark by including Material's colours for a dark theme under the
+// marker on <html>:
+//
+//   .theme-dark { @include mat.all-component-colors($dark-theme); }
+//
+// Under Angular Material 18 that mixin emits more than colours: every button's
+// 4px shape, the dialog's paddings, a card's corner. Declared on the marker,
+// they beat this package's values on a bare :root, so in dark mode the pill
+// buttons went square and the dialogs lost their spacing. (Material 20's M2
+// colour mixins emit colours only, but an app may still carry one that does.)
+//
+// So a shape, size or spacing this package sets is declared on :root AND on
+// :root carrying a dark marker. The second sits at 0-2-0, above the marker's
+// 0-1-0 whatever the order, and it matches only the markers @firestitch/style's
+// own dark tokens read (_tokens.scss), on <html>. An app that sets one of these
+// values itself does so on body or on the component, where it already wins.
+//
+// No light markers here on purpose. Light is where apps set their own values,
+// often on a bare :root or html (CloudCure marks <html> .theme-light), and a
+// 0-2-0 light block would beat them.
+@mixin root {
+  :root,
+  :root.theme-dark,
+  :root[data-theme='dark'] {
+    @content;
+  }
+}

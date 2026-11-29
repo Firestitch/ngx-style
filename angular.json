@@ -24,7 +24,12 @@
               "playground/assets"
             ],
             "styles": [
-              "playground/styles.scss"
+              "playground/styles.scss",
+              {
+                "input": "playground/radius-demo.scss",
+                "bundleName": "radius-demo",
+                "inject": false
+              }
             ],
             "scripts": [],
             "allowedCommonJsDependencies": [

@@ -1,0 +1,21 @@
+.switch {
+  margin: 8px 0 12px;
+}
+
+.roles {
+  max-width: 360px;
+  margin-bottom: 16px;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 8px;
+  background: var(--fs-ground);
+}
+
+.card {
+  max-width: 360px;
+}

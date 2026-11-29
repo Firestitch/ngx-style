@@ -1,0 +1,60 @@
+.scheme {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.scheme-hint {
+  font-size: 12px;
+  color: var(--fs-color-text-muted);
+}
+
+// The library's demo swatch, in the tokens' own ink so it reads in dark too
+.swatch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border: 1px solid var(--fs-hairline);
+  border-radius: 6px;
+  background: var(--fs-surface-background);
+}
+
+.swatch-chip {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--fs-hairline-strong);
+  border-radius: 5px;
+}
+
+.swatch-body {
+  min-width: 0;
+}
+
+.swatch-name {
+  font-family: 'SFMono-Regular', 'Roboto Mono', Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  color: var(--fs-color-text);
+}
+
+.swatch-note {
+  font-size: 11px;
+  color: var(--fs-color-text-muted);
+}
+
+.swatch-new {
+  margin-left: 4px;
+  font-family: inherit;
+  font-size: 9.5px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--fs-color-secondary);
+}
+
+.sample {
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--fs-ground);
+}
