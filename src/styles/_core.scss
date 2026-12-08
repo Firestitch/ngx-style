@@ -3,6 +3,7 @@
 @use 'helpers';
 @use 'layout';
 @use 'overflow';
+@use 'scroll-edges';
 @use 'typography';
 @use 'form-field';
 @use 'form-controls';
@@ -25,6 +26,7 @@
   @include helpers.helpers();
   @include layout.layout();
   @include overflow.overflow();
+  @include scroll-edges.scroll-edges();
   @include typography.typography();
   @include material.material();
 }

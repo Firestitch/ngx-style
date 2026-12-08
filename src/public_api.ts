@@ -3,6 +3,9 @@
  * Import SCSS from '@firestitch/style/styles' or include in angular.json styles.
  */
 
+// Directives
+export { FsScrollEdgesDirective } from './app/directives/scroll-edges.directive';
+
 // Services
 export { FsColorScheme } from './app/services/color-scheme.service';
 

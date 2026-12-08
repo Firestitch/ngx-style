@@ -1,0 +1,52 @@
+/*
+  THE EDGES OF A SCROLLING BOX CAST THE SHADOW, ONLY WHILE THERE IS MORE PAST
+  THEM. Ray 2026-12-08. FsScrollEdgesDirective sets the classes and the
+  --fs-scroll-edges-* properties; @firestitch/dialog applies it to every
+  dialog's content and @firestitch/sidenav to every menu's content.
+
+  .overflow-shadow (_overflow.scss) paints both shadows on the box's own
+  background, under the rows, and hides each behind a white cover that scrolls
+  along with them. At the top the header sits on the line and it reads as the
+  header's shadow; at the bottom nothing casts it, so it is a grey band across
+  the last row. A row with a background of its own (a hover, a card) covers it,
+  and the white covers show on any surface that is not white.
+
+  Here two zero-height boxes stuck to the top and bottom of the box draw it,
+  above the rows, so nothing covers it and no surface colour is named. Zero
+  height means neither moves a row; the box clips the half of each shadow that
+  falls outside it, leaving only the half cast inward.
+
+  The box's padding is undone on all four sides: a sticky box sticks inside its
+  scroller's padding, and is only as wide as the content, so without it a
+  padded box's shadows would float 20px in from each edge.
+*/
+@mixin scroll-edges() {
+  .fs-scroll-edges {
+    &::before,
+    &::after {
+      content: '';
+      display: block;
+      position: sticky;
+      z-index: 1;
+      height: 0;
+      margin-inline: calc(-1 * var(--fs-scroll-edges-start, 0px)) calc(-1 * var(--fs-scroll-edges-end, 0px));
+      box-shadow: 0 0 8px 2px var(--fs-scroll-edges-shadow, rgba(0, 0, 0, 0.2));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 150ms ease;
+    }
+
+    &::before {
+      top: calc(-1 * var(--fs-scroll-edges-top, 0px));
+    }
+
+    &::after {
+      bottom: calc(-1 * var(--fs-scroll-edges-bottom, 0px));
+    }
+
+    &.fs-scroll-edges-above::before,
+    &.fs-scroll-edges-below::after {
+      opacity: 1;
+    }
+  }
+}
